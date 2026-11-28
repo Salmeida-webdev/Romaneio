@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795819309544,
+      "tag": "0000_keen_bloodstorm",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795820422685,
+      "tag": "0001_goofy_marvex",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795821202650,
+      "tag": "0002_dashing_rafael_vega",
+      "breakpoints": true
+    }
+  ]
+}

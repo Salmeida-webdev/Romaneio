@@ -1,0 +1,10 @@
+name = "romaneio-api"
+main = "worker/api.ts"
+compatibility_date = "2026-05-15"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "romaneio-db"
+database_id = "c916817a-7194-491d-a7a8-be6f81a91266"
