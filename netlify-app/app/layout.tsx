@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Romaneio · Gestão de distribuição",
   description: "Demonstração de ERP para distribuidoras, com compras, estoque, vendas, expedição e financeiro integrados.",
