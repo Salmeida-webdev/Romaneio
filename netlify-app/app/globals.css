@@ -402,3 +402,83 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 @media(max-width:1120px){.shipping-stage-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.shipping-stage-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}.shipping-stage-card{min-height:100px;padding:11px;grid-template-columns:34px minmax(0,1fr);gap:3px 8px}.shipping-stage-icon{width:34px;height:34px}.shipping-stage-card>b{font-size:22px}.shipping-stage-card>small{font-size:7px}.shipping-queue-heading h2{font-size:17px}.shipping-journey{padding:12px 8px}.shipping-journey-track>span>small{font-size:8px}.shipping-items-heading{font-size:7px}.shipping-card .shipment-items{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.catalog-toolbar .filter-pills,.stock-toolbar .filter-pills,.sales-toolbar .filter-pills,.finance-toolbar .filter-pills{width:100%;overflow:visible;flex-wrap:wrap}.audit-filter-row{flex-wrap:wrap;overflow:visible}.audit-filter-row button{flex:0 0 auto}}
+
+
+/* Responsive recovery: keep every workspace inside the viewport and make navigation reachable on touch devices */
+html,body{max-width:100%;overflow-x:hidden}
+.app-shell{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+.main-shell{width:auto;min-width:0;max-width:100%;flex:1 1 0}
+.content-wrap{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+.page-heading,.page-heading>div,.heading-actions,.topbar,.topbar-left,.topbar-actions{min-width:0;max-width:100%}
+.operation-card,.sales-card,.finance-entry-card,.entity-card,.report-result-card,.stock-card,.audit-event-card,.purchase-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .app-shell{display:block;overflow-x:clip}
+  .sidebar{position:fixed;inset:0 auto 0 0;z-index:80;width:min(86vw,300px);height:100dvh;min-height:0;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;flex:none;padding:18px 14px 16px;transform:translateX(-105%);transition:transform .22s ease}
+  .sidebar.sidebar-open{transform:translateX(0)}
+  .sidebar .brand{padding:0 5px 18px}
+  .sidebar .brand-word,.sidebar .workspace-switch>span:nth-child(2),.sidebar .workspace-switch>svg,.sidebar .nav-section-title,.sidebar .nav-item>span,.sidebar .sidebar-user>div{display:initial}
+  .sidebar .workspace-switch{justify-content:flex-start}
+  .sidebar .nav-item{justify-content:flex-start;padding-inline:12px}
+  .sidebar .sidebar-user{justify-content:flex-start}
+  .mobile-scrim{position:fixed;inset:0;z-index:70;display:block;background:#07132199;backdrop-filter:blur(2px)}
+  .menu-button{display:grid;flex:none;place-items:center;width:42px;height:42px;min-width:42px;min-height:42px;border:1px solid #e1e5e8;border-radius:11px;background:#fff;color:var(--ink);touch-action:manipulation}
+  .main-shell{width:100%;margin:0}
+  .topbar{position:sticky;top:0;z-index:50;width:100%;height:auto;min-height:62px;gap:10px;padding:9px 16px}
+  .topbar-left{flex:1 1 auto;gap:10px;overflow:hidden}
+  .breadcrumbs{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar-actions{flex:0 1 auto;gap:8px}
+  .content-wrap{padding:22px 18px 30px}
+  .dashboard-grid{grid-template-columns:minmax(0,1fr)}
+  .operation-card-grid,.sales-card-grid,.finance-entry-grid,.entity-card-grid,.report-card-grid{grid-template-columns:minmax(0,1fr)}
+  .operation-card-grid>:only-child,.sales-card-grid>:only-child,.finance-entry-grid>:only-child,.entity-card-grid>:only-child,.report-card-grid>:only-child{width:100%;max-width:none;grid-column:1}
+  .operation-items,.sales-item-list,.shipment-items{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  .purchase-card{width:100%;max-width:none}
+  .welcome-mark{max-width:28vw}
+  .report-filter-panel,.finance-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-filter-title{grid-column:1/-1}
+  .audit-event-card,.report-result-main,.sales-overview-strip,.inventory-kpis{min-width:0}
+}
+@media(max-width:600px){
+  .topbar{min-height:58px;padding:8px 12px}
+  .topbar-actions{gap:5px}
+  .search-box{width:38px;min-width:38px;height:38px;padding:0;justify-content:center}
+  .search-box input,.search-box kbd,.help-button{display:none}
+  .env-pill{white-space:nowrap}
+  .content-wrap{padding:17px 13px 26px}
+  .page-heading{gap:10px;margin-bottom:17px}
+  .page-heading h1{font-size:clamp(25px,7vw,33px);line-height:1.08;overflow-wrap:anywhere}
+  .heading-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .welcome-strip{min-height:160px;padding:20px 17px}
+  .welcome-copy{max-width:86%}
+  .welcome-mark{right:-9%;max-width:none;opacity:.34}
+  .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .metric-card{min-width:0;padding:12px}
+  .metric-card>*{min-width:0;overflow-wrap:anywhere}
+  .dashboard-grid,.operation-card-grid,.sales-card-grid,.finance-entry-grid,.entity-card-grid,.report-card-grid,.alert-list,.popular-list,.operation-items,.sales-item-list,.shipment-items{grid-template-columns:minmax(0,1fr)}
+  .operation-card,.sales-card,.finance-entry-card,.entity-card,.report-result-card,.stock-card{padding:14px}
+  .sales-overview-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sales-overview-strip>div:not(.sales-strip-art){min-width:0}
+  .sales-overview-strip .sales-strip-art{display:none}
+  .inventory-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-filter-panel,.finance-hero-grid{grid-template-columns:minmax(0,1fr)}
+  .report-filter-title{grid-column:1}
+  .audit-filter-row,.filter-pills,.report-tabs{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+  .modal,.dialog,.sheet{width:min(calc(100vw - 24px),560px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+  input,select,textarea{max-width:100%;font-size:16px}
+  button,a,[role=button],input[type=checkbox],input[type=radio]{touch-action:manipulation}
+}
+@media(max-width:390px){
+  .topbar{padding-inline:9px;gap:6px}
+  .topbar-left{gap:6px}
+  .topbar-actions{gap:4px}
+  .breadcrumbs{font-size:10px}
+  .content-wrap{padding-inline:10px}
+  .metrics-grid,.inventory-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .metric-card{padding:10px}
+  .metric-value{font-size:clamp(17px,5vw,23px)}
+  .sales-overview-strip{grid-template-columns:minmax(0,1fr)}
+  .order-card-head,.operation-card-head,.sales-card-head{flex-wrap:wrap}
+  .operation-item,.sales-item,.shipment-line{grid-template-columns:38px minmax(0,1fr) auto;gap:7px;padding:8px}
+  .operation-item .product-thumb,.sales-item .product-thumb,.shipment-line .product-thumb{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
