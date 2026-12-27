@@ -77,11 +77,13 @@ Use Node.js 22.13 ou superior. As migrations locais do D1 são aplicadas pela ro
 
 ## Implantação
 
+Antes de publicar, valide a interface com `cd netlify-app`, `npm ci` e `npm run build`. O arquivo `package-lock.json` deve acompanhar as dependências de `package.json`.
+
 A interface para Netlify fica em `netlify-app/`. A API Cloudflare Workers usa `worker/api.ts` e o binding D1 definido em `wrangler.api.toml`. O arquivo `netlify.toml` configura o build de produção no diretório `netlify-app`.
 
 1. Publique o Worker com `npx wrangler deploy --config wrangler.api.toml` após autenticar o Wrangler na conta Cloudflare correta.
 2. Configure `ROMANEIO_API_URL` na Netlify com a URL HTTPS do Worker (sem barra final). O proxy same-origin em `/api/*` encaminha as chamadas e mantém cookies e respostas.
 3. Aplique ao D1 as migrations em `drizzle/` antes de liberar o app. A migração inicial já inclui as restrições de saldo e reserva; a carga de dados de demonstração deve ser executada pelo Worker.
-4. Configure a URL principal do site como `romaneio.netlify.app` e verifique os headers CSP no deploy publicado.
+4. Configure a URL principal do site como `romaneiocentral.netlify.app` e verifique os headers CSP no deploy publicado.
 
 O login demonstrativo é compartilhado e não serve para contas reais. Antes de adaptar o sistema a dados de clientes, substitua as credenciais fictícias e faça revisão independente de autenticação, proteção de abuso e políticas de acesso.
